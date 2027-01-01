@@ -19,6 +19,7 @@ import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.FlexLayout;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.Scroller;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.component.tabs.TabSheetVariant;
@@ -451,8 +452,10 @@ public class MainLayout extends HorizontalLayout implements RouterLayout {
             } else if (contentComponent instanceof ScoredView) {
                 tabSheet.setSelectedIndex(2);
             }
+            Scroller scroller = new Scroller(contentComponent);
+            scroller.setWidthFull();
             contentWrapper.add(tabSheet);
-            contentWrapper.add(contentComponent);
+            contentWrapper.addAndExpand(scroller);
 
             contentContainer.add(contentWrapper);
         }
